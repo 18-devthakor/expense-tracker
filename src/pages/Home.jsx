@@ -7,7 +7,7 @@ import TransactionList from "../component/TransactionList";
 import PieChartComponent from "../component/PieChartComponent";
 import MonthlyExpenseChart from "../component/MonthlyExpenseChart";
 import DashboardStats from "../component/DashboardStats";
-import Filterlogic from "../component/Filterlogic";
+import FilterLogic from "../component/FilterLogic";
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
