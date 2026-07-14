@@ -70,9 +70,12 @@ function TransactionForm({
     "🎁 Bonus",
     "📈 Investment",
     "🎉 Gift",
+    " Sales",
+    "📦 Other"
   ];
 
   const expenseCategories = [
+    " Rent",
     "🍔 Food",
     "🚗 Transport",
     "🛒 Shopping",

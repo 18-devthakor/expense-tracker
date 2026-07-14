@@ -5,27 +5,34 @@ const TransactionList = ({
   deleteTransaction,
   startEditing,
   isDark,
+  searchTerm,
 }) => {
   return (
     <div className="mt-4">
       <h3 className="mb-4">Transaction History</h3>
 
       {transactions.length === 0 ? (
-        <p className={isDark ? "text-light" : "text-muted"}>
-          No transaction found.
-        </p>
+        <div
+          className={`text-center p-5 rounded shadow-sm ${
+            isDark ? "bg-secondary text-light" : "bg-white text-dark"
+          }`}
+        >
+          <div style={{ fontSize: "70px" }}>📭</div>
+
+          <h3 className="fw-bold mt-3">No transactions yet</h3>
+
+          <p className={isDark ? "text-light" : "text-muted"}>
+            Add your first transaction to start tracking your income and
+            expenses.
+          </p>
+        </div>
       ) : (
         <div className="row justify-content-center">
           {transactions.map((transaction) => (
-            <div
-              key={transaction.id}
-              className="col-lg-6 col-md-6 col-12 mb-4"
-            >
+            <div key={transaction.id} className="col-lg-6 col-md-6 col-12 mb-4">
               <div
                 className={`card shadow-sm h-100 ${
-                  isDark
-                    ? "bg-secondary text-light"
-                    : "bg-white text-dark"
+                  isDark ? "bg-secondary text-light" : "bg-white text-dark"
                 }`}
               >
                 <div className="card-body text-center">
@@ -38,10 +45,7 @@ const TransactionList = ({
                         : "text-danger"
                     }
                   >
-                    ₹
-                    {Number(transaction.amount).toLocaleString(
-                      "en-IN"
-                    )}
+                    ₹{Number(transaction.amount).toLocaleString("en-IN")}
                   </h4>
 
                   <div className="mb-2">
@@ -60,15 +64,9 @@ const TransactionList = ({
                     </span>
                   </div>
 
-                  <p
-                    className={
-                      isDark ? "text-light mb-3" : "text-muted mb-3"
-                    }
-                  >
+                  <p className={isDark ? "text-light mb-3" : "text-muted mb-3"}>
                     📅{" "}
-                    {new Date(
-                      transaction.date
-                    ).toLocaleDateString("en-GB", {
+                    {new Date(transaction.date).toLocaleDateString("en-GB", {
                       day: "2-digit",
                       month: "short",
                       year: "numeric",
@@ -85,9 +83,7 @@ const TransactionList = ({
 
                     <button
                       className="btn btn-danger btn-sm"
-                      onClick={() =>
-                        deleteTransaction(transaction.id)
-                      }
+                      onClick={() => deleteTransaction(transaction.id)}
                     >
                       🗑 Delete
                     </button>

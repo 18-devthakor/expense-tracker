@@ -6,6 +6,11 @@ import TransactionForm from "../component/TransactionForm";
 import TransactionList from "../component/TransactionList";
 import PieChartComponent from "../component/PieChartComponent";
 import MonthlyExpenseChart from "../component/MonthlyExpenseChart";
+import DashboardStats from "../component/DashboardStats";
+import Filterlogic from "../component/Filterlogic";
+
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function Home() {
   const [transactions, setTransactions] = useState(() => {
@@ -16,6 +21,9 @@ function Home() {
   const [editTransaction, setEditTransaction] = useState(null);
 
   const [searchTerm, setSearchTerm] = useState("");
+  const [filterType, setFilterType] = useState("all");
+
+  const [filterCategory, setFilterCategory] = useState("all");
 
   const [isDark, setIsDark] = useState(false);
 
@@ -29,11 +37,13 @@ function Home() {
       ...prevTransactions,
       newTransaction,
     ]);
+    toast.success("Transaction added successfully! 🎉");
   };
   const deleteTransaction = (id) => {
     setTransactions((prevTransactions) =>
       prevTransactions.filter((transaction) => transaction.id !== id),
     );
+    toast.error("Transaction deleted successfully! 🗑️");
   };
 
   const updateTransaction = (updatedTransaction) => {
@@ -45,6 +55,7 @@ function Home() {
       ),
     );
     setEditTransaction(null);
+    toast.info("Transaction updated successfully! ✏️");
   };
 
   const startEditing = (transaction) => {
@@ -55,9 +66,18 @@ function Home() {
     setIsDark(!isDark);
   };
 
-  const filteredTransactions = transactions.filter((transaction) =>
-    transaction.title.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
+  const filteredTransactions = transactions.filter((transaction) => {
+    const matchesSearch = transaction.title
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+    const matchesType = filterType === "all" || transaction.type === filterType;
+
+    const matchesCategory =
+      filterCategory === "all" || transaction.category === filterCategory;
+
+    return matchesSearch && matchesType && matchesCategory;
+  });
 
   return (
     <div
@@ -65,6 +85,8 @@ function Home() {
         isDark ? "bg-dark text-light" : "bg-light text-dark"
       }`}
     >
+      <ToastContainer position="top-right" autoClose={2500} />
+
       <Navbar isDark={isDark} />
       <div className="container mt-5">
         <div className="d-flex justify-content-end mb-3">
@@ -80,30 +102,32 @@ function Home() {
         <h2 className="text-center">Welcome to your Expense Tracker!</h2>
       </div>
       <br></br>
+
       <BalanceCard transactions={transactions} isDark={isDark} />
 
       <IncomeExpense transactions={transactions} isDark={isDark} />
 
-      <PieChartComponent transactions={transactions} />
-      
-<MonthlyExpenseChart transactions={transactions} />
+      <DashboardStats transactions={transactions} />
 
-      <TransactionForm  
+      <PieChartComponent transactions={transactions} />
+
+      <MonthlyExpenseChart transactions={transactions} />
+
+      <TransactionForm
         addTransaction={addTransaction}
         updateTransaction={updateTransaction}
         editTransaction={editTransaction}
         isDark={isDark}
       />
 
-      <div className="mt-4">
-        <input
-          type="text"
-          className="form-control"
-          placeholder="Search Transactions..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
+      <Filterlogic
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        filterType={filterType}
+        setFilterType={setFilterType}
+        filterCategory={filterCategory}
+        setFilterCategory={setFilterCategory}
+      />
 
       <TransactionList
         transactions={filteredTransactions}
