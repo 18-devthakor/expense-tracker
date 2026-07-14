@@ -57,4 +57,4 @@ function FilterLogic({
   );
 }
 
-export default Filterlogic;
+export default FilterLogic;
