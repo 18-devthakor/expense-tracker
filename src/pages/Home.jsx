@@ -120,7 +120,7 @@ function Home() {
         isDark={isDark}
       />
 
-      <Filterlogic
+      <FilterLogic
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
         filterType={filterType}
